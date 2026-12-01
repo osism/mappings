@@ -11239,6 +11239,7 @@ osism.commons.docker_compose:
   - docker_compose_plugin_package_name
   - docker_compose_pull
   - docker_compose_service_group
+  - docker_compose_service_start_timeout
   - docker_compose_service_user
 osism.commons.docker_login:
   - docker_login_as_operator

@@ -4263,6 +4263,8 @@ docker_compose_service__templates_path:
   - debops.debops.docker_compose_service
 docker_compose_service_group:
   - osism.commons.docker_compose
+docker_compose_service_start_timeout:
+  - osism.commons.docker_compose
 docker_compose_service_user:
   - osism.commons.docker_compose
 docker_configure_proxy:
