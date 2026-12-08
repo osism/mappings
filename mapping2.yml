@@ -20583,6 +20583,8 @@ rsyslog__unprivileged:
   - debops.debops.rsyslog
 rsyslog__user:
   - debops.debops.rsyslog
+rsyslog_additional_forward_auth:
+  - osism.services.rsyslog
 rsyslog_additional_host:
   - osism.services.rsyslog
 rsyslog_additional_port:
@@ -20590,6 +20592,8 @@ rsyslog_additional_port:
 rsyslog_additional_protocol:
   - osism.services.rsyslog
 rsyslog_fluentd:
+  - osism.services.rsyslog
+rsyslog_fluentd_forward_auth:
   - osism.services.rsyslog
 rsyslog_fluentd_host:
   - osism.defaults.all
