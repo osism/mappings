@@ -16326,6 +16326,8 @@ openstackclient_ubuntu_repository:
   - osism.services.openstackclient
 openstackclient_version:
   - osism.services.openstackclient
+openstackclient_wrapper_backend:
+  - osism.services.openstackclient
 opentelemetry_collector_bind_host:
   - osism.services.opentelemetry_collector
 opentelemetry_collector_configuration_directory:

@@ -12466,6 +12466,7 @@ osism.services.openstackclient:
   - openstackclient_tag
   - openstackclient_ubuntu_repository
   - openstackclient_version
+  - openstackclient_wrapper_backend
   - operator_group
   - operator_user
 osism.services.opentelemetry_collector:
