@@ -25430,6 +25430,8 @@ zabbix_repo_deb_schema:
   - community.zabbix.zabbix_repo
 zabbix_repo_deb_url:
   - community.zabbix.zabbix_repo
+zabbix_repo_manage_epel:
+  - community.zabbix.zabbix_repo
 zabbix_repo_rpm_gpg_key_non_supported_url:
   - community.zabbix.zabbix_repo
 zabbix_repo_rpm_gpg_key_url:
