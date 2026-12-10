@@ -589,6 +589,7 @@ community.zabbix.zabbix_repo:
   - zabbix_repo_deb_include_deb_src
   - zabbix_repo_deb_schema
   - zabbix_repo_deb_url
+  - zabbix_repo_manage_epel
   - zabbix_repo_rpm_gpg_key_non_supported_url
   - zabbix_repo_rpm_gpg_key_url
   - zabbix_repo_version
