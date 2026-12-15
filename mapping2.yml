@@ -5141,17 +5141,13 @@ dovecot__sql_user_query:
   - debops.debops.dovecot
 dovecot__ssl_cipher_list:
   - debops.debops.dovecot
-dovecot__ssl_cipher_list_better_crypto:
-  - debops.debops.dovecot
-dovecot__ssl_cipher_list_default:
-  - debops.debops.dovecot
-dovecot__ssl_cipher_list_ncsc_nl:
-  - debops.debops.dovecot
 dovecot__ssl_dh_file:
   - debops.debops.dovecot
 dovecot__ssl_dh_parameters_length:
   - debops.debops.dovecot
 dovecot__ssl_min_protocol:
+  - debops.debops.dovecot
+dovecot__ssl_prefer_server_ciphers:
   - debops.debops.dovecot
 dovecot__ssl_required:
   - debops.debops.dovecot
@@ -6909,6 +6905,8 @@ gitlab__ssl_default_cacerts:
 gitlab__ssl_default_symlinks:
   - debops.debops.gitlab
 gitlab__ssl_symlinks:
+  - debops.debops.gitlab
+gitlab__tls_nginx_subkeys:
   - debops.debops.gitlab
 gitlab__user:
   - debops.debops.gitlab
@@ -14502,6 +14500,8 @@ nginx_default_ssl_curve:
   - debops.debops.nginx
 nginx_default_ssl_name:
   - debops.debops.nginx
+nginx_default_ssl_prefer_server_ciphers:
+  - debops.debops.nginx
 nginx_default_ssl_verify_client:
   - debops.debops.nginx
 nginx_default_tls_protocols:
@@ -18084,6 +18084,8 @@ postfix__tls_ca_file:
   - debops.debops.postfix
 postfix__tls_cert_file:
   - debops.debops.postfix
+postfix__tls_cipherlist:
+  - debops.debops.postfix
 postfix__tls_dh1024_param_file:
   - debops.debops.postfix
 postfix__tls_dh512_param_file:
@@ -18093,6 +18095,8 @@ postfix__tls_key_file:
 postfix__tls_maincf:
   - debops.debops.postfix
 postfix__tls_mastercf:
+  - debops.debops.postfix
+postfix__tls_versions:
   - debops.debops.postfix
 postfix__version:
   - debops.debops.postfix
@@ -19401,6 +19405,8 @@ rabbitmq_server__ssl_ciphers:
 rabbitmq_server__ssl_dhparam:
   - debops.debops.rabbitmq_server
 rabbitmq_server__ssl_dhparam_set:
+  - debops.debops.rabbitmq_server
+rabbitmq_server__ssl_honor_cipher_order:
   - debops.debops.rabbitmq_server
 rabbitmq_server__ssl_versions:
   - debops.debops.rabbitmq_server
@@ -21676,7 +21682,11 @@ slapd__tls_certificate:
   - debops.debops.slapd
 slapd__tls_cipher_suite:
   - debops.debops.slapd
+slapd__tls_cipher_suite_gnutls_fallback:
+  - debops.debops.slapd
 slapd__tls_private_key:
+  - debops.debops.slapd
+slapd__tls_protocol_min:
   - debops.debops.slapd
 slapd__uid_gid_max:
   - debops.debops.slapd
@@ -22163,11 +22173,15 @@ stunnel_ssl_check_crl:
   - debops.debops.stunnel
 stunnel_ssl_ciphers:
   - debops.debops.stunnel
+stunnel_ssl_ciphersuites:
+  - debops.debops.stunnel
 stunnel_ssl_curve:
   - debops.debops.stunnel
 stunnel_ssl_opts:
   - debops.debops.stunnel
 stunnel_ssl_verify:
+  - debops.debops.stunnel
+stunnel_ssl_version_min:
   - debops.debops.stunnel
 substation_configuration_directory:
   - osism.defaults.all
@@ -23015,6 +23029,36 @@ tinyproxy__port:
   - debops.debops.tinyproxy
 tinyproxy__user:
   - debops.debops.tinyproxy
+tls__base_packages:
+  - debops.debops.tls
+tls__data_file:
+  - debops.debops.tls
+tls__enabled:
+  - debops.debops.tls
+tls__gnutls_group_keywords:
+  - debops.debops.tls
+tls__gnutls_priority_keywords:
+  - debops.debops.tls
+tls__gnutls_suite_names:
+  - debops.debops.tls
+tls__gnutls_version_keywords:
+  - debops.debops.tls
+tls__group_aliases:
+  - debops.debops.tls
+tls__guideline_fetched:
+  - debops.debops.tls
+tls__guideline_file:
+  - debops.debops.tls
+tls__guideline_url:
+  - debops.debops.tls
+tls__guideline_version:
+  - debops.debops.tls
+tls__openssl_min_group_versions:
+  - debops.debops.tls
+tls__packages:
+  - debops.debops.tls
+tls__profile:
+  - debops.debops.tls
 traefik_certificates:
   - osism.services.traefik
 traefik_certificates_directory:
@@ -24877,7 +24921,77 @@ zabbix_agent__additional_groups:
   - debops.debops.zabbix_agent
 zabbix_agent__allow:
   - debops.debops.zabbix_agent
+zabbix_agent__api_combined_host_groups:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_combined_link_templates:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_combined_macros:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_combined_tags:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_default_host_groups:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_default_link_templates:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_default_macros:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_default_tags:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_group_host_groups:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_group_link_templates:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_group_macros:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_group_tags:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_host_groups:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_host_host_groups:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_host_link_templates:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_host_macros:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_host_name:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_host_tags:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_interface_dns:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_interface_ip:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_interface_port:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_interface_useip:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_link_templates:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_macros:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_register:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_status:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_tags:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_tls_issuer:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_tls_subject:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_token:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_token_path:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_url:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_validate_certs:
+  - debops.debops.zabbix_agent
+zabbix_agent__api_visible_name:
+  - debops.debops.zabbix_agent
 zabbix_agent__base_packages:
+  - debops.debops.zabbix_agent
+zabbix_agent__combined_additional_groups:
   - debops.debops.zabbix_agent
 zabbix_agent__combined_configuration:
   - debops.debops.zabbix_agent
@@ -24897,9 +25011,13 @@ zabbix_agent__flavor:
   - debops.debops.zabbix_agent
 zabbix_agent__group:
   - debops.debops.zabbix_agent
+zabbix_agent__group_additional_groups:
+  - debops.debops.zabbix_agent
 zabbix_agent__group_allow:
   - debops.debops.zabbix_agent
 zabbix_agent__group_configuration:
+  - debops.debops.zabbix_agent
+zabbix_agent__host_additional_groups:
   - debops.debops.zabbix_agent
 zabbix_agent__host_allow:
   - debops.debops.zabbix_agent
@@ -24909,9 +25027,27 @@ zabbix_agent__original_configuration:
   - debops.debops.zabbix_agent
 zabbix_agent__packages:
   - debops.debops.zabbix_agent
+zabbix_agent__tls_ca_file:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_cert_file:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_key_file:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_mode:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_pki_group:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_pki_path:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_pki_realm:
+  - debops.debops.zabbix_agent
 zabbix_agent__tls_psk_identity:
   - debops.debops.zabbix_agent
 zabbix_agent__tls_psk_secret:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_server_cert_issuer:
+  - debops.debops.zabbix_agent
+zabbix_agent__tls_server_cert_subject:
   - debops.debops.zabbix_agent
 zabbix_agent__user:
   - debops.debops.zabbix_agent
