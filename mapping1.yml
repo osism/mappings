@@ -589,6 +589,7 @@ community.zabbix.zabbix_repo:
   - zabbix_repo_deb_include_deb_src
   - zabbix_repo_deb_schema
   - zabbix_repo_deb_url
+  - zabbix_repo_manage_epel
   - zabbix_repo_rpm_gpg_key_non_supported_url
   - zabbix_repo_rpm_gpg_key_url
   - zabbix_repo_version
@@ -1899,12 +1900,10 @@ debops.debops.dovecot:
   - dovecot__sql_password_query
   - dovecot__sql_user_query
   - dovecot__ssl_cipher_list
-  - dovecot__ssl_cipher_list_better_crypto
-  - dovecot__ssl_cipher_list_default
-  - dovecot__ssl_cipher_list_ncsc_nl
   - dovecot__ssl_dh_file
   - dovecot__ssl_dh_parameters_length
   - dovecot__ssl_min_protocol
+  - dovecot__ssl_prefer_server_ciphers
   - dovecot__ssl_required
   - dovecot__tls_ca_cert_dir
   - dovecot__user_accounts
@@ -2454,6 +2453,7 @@ debops.debops.gitlab:
   - gitlab__ssl_default_cacerts
   - gitlab__ssl_default_symlinks
   - gitlab__ssl_symlinks
+  - gitlab__tls_nginx_subkeys
   - gitlab__user
 debops.debops.gitlab_runner:
   - gitlab_runner__additional_groups
@@ -4283,6 +4283,7 @@ debops.debops.nginx:
   - nginx_default_ssl_crl
   - nginx_default_ssl_curve
   - nginx_default_ssl_name
+  - nginx_default_ssl_prefer_server_ciphers
   - nginx_default_ssl_verify_client
   - nginx_default_tls_protocols
   - nginx_default_try_files
@@ -5149,11 +5150,13 @@ debops.debops.postfix:
   - postfix__restrictions_maincf
   - postfix__tls_ca_file
   - postfix__tls_cert_file
+  - postfix__tls_cipherlist
   - postfix__tls_dh1024_param_file
   - postfix__tls_dh512_param_file
   - postfix__tls_key_file
   - postfix__tls_maincf
   - postfix__tls_mastercf
+  - postfix__tls_versions
   - postfix__version
 debops.debops.postgresql:
   - postgresql__base_packages
@@ -5566,6 +5569,7 @@ debops.debops.rabbitmq_server:
   - rabbitmq_server__ssl_ciphers
   - rabbitmq_server__ssl_dhparam
   - rabbitmq_server__ssl_dhparam_set
+  - rabbitmq_server__ssl_honor_cipher_order
   - rabbitmq_server__ssl_versions
   - rabbitmq_server__user
   - rabbitmq_server__user_limits
@@ -6299,7 +6303,9 @@ debops.debops.slapd:
   - slapd__tls_ca_certificate
   - slapd__tls_certificate
   - slapd__tls_cipher_suite
+  - slapd__tls_cipher_suite_gnutls_fallback
   - slapd__tls_private_key
+  - slapd__tls_protocol_min
   - slapd__uid_gid_max
   - slapd__uid_gid_min
   - slapd__user
@@ -6481,9 +6487,11 @@ debops.debops.stunnel:
   - stunnel_services
   - stunnel_ssl_check_crl
   - stunnel_ssl_ciphers
+  - stunnel_ssl_ciphersuites
   - stunnel_ssl_curve
   - stunnel_ssl_opts
   - stunnel_ssl_verify
+  - stunnel_ssl_version_min
 debops.debops.sudo:
   - sudo__base_packages
   - sudo__combined_sudoers
@@ -6739,6 +6747,22 @@ debops.debops.tinyproxy:
   - tinyproxy__packages
   - tinyproxy__port
   - tinyproxy__user
+debops.debops.tls:
+  - tls__base_packages
+  - tls__data_file
+  - tls__enabled
+  - tls__gnutls_group_keywords
+  - tls__gnutls_priority_keywords
+  - tls__gnutls_suite_names
+  - tls__gnutls_version_keywords
+  - tls__group_aliases
+  - tls__guideline_fetched
+  - tls__guideline_file
+  - tls__guideline_url
+  - tls__guideline_version
+  - tls__openssl_min_group_versions
+  - tls__packages
+  - tls__profile
 debops.debops.tzdata:
   - tzdata__base_packages
   - tzdata__enabled
@@ -6863,7 +6887,42 @@ debops.debops.yadm:
 debops.debops.zabbix_agent:
   - zabbix_agent__additional_groups
   - zabbix_agent__allow
+  - zabbix_agent__api_combined_host_groups
+  - zabbix_agent__api_combined_link_templates
+  - zabbix_agent__api_combined_macros
+  - zabbix_agent__api_combined_tags
+  - zabbix_agent__api_default_host_groups
+  - zabbix_agent__api_default_link_templates
+  - zabbix_agent__api_default_macros
+  - zabbix_agent__api_default_tags
+  - zabbix_agent__api_group_host_groups
+  - zabbix_agent__api_group_link_templates
+  - zabbix_agent__api_group_macros
+  - zabbix_agent__api_group_tags
+  - zabbix_agent__api_host_groups
+  - zabbix_agent__api_host_host_groups
+  - zabbix_agent__api_host_link_templates
+  - zabbix_agent__api_host_macros
+  - zabbix_agent__api_host_name
+  - zabbix_agent__api_host_tags
+  - zabbix_agent__api_interface_dns
+  - zabbix_agent__api_interface_ip
+  - zabbix_agent__api_interface_port
+  - zabbix_agent__api_interface_useip
+  - zabbix_agent__api_link_templates
+  - zabbix_agent__api_macros
+  - zabbix_agent__api_register
+  - zabbix_agent__api_status
+  - zabbix_agent__api_tags
+  - zabbix_agent__api_tls_issuer
+  - zabbix_agent__api_tls_subject
+  - zabbix_agent__api_token
+  - zabbix_agent__api_token_path
+  - zabbix_agent__api_url
+  - zabbix_agent__api_validate_certs
+  - zabbix_agent__api_visible_name
   - zabbix_agent__base_packages
+  - zabbix_agent__combined_additional_groups
   - zabbix_agent__combined_configuration
   - zabbix_agent__conf_file_path
   - zabbix_agent__configuration
@@ -6873,14 +6932,25 @@ debops.debops.zabbix_agent:
   - zabbix_agent__ferm__dependent_rules
   - zabbix_agent__flavor
   - zabbix_agent__group
+  - zabbix_agent__group_additional_groups
   - zabbix_agent__group_allow
   - zabbix_agent__group_configuration
+  - zabbix_agent__host_additional_groups
   - zabbix_agent__host_allow
   - zabbix_agent__host_configuration
   - zabbix_agent__original_configuration
   - zabbix_agent__packages
+  - zabbix_agent__tls_ca_file
+  - zabbix_agent__tls_cert_file
+  - zabbix_agent__tls_key_file
+  - zabbix_agent__tls_mode
+  - zabbix_agent__tls_pki_group
+  - zabbix_agent__tls_pki_path
+  - zabbix_agent__tls_pki_realm
   - zabbix_agent__tls_psk_identity
   - zabbix_agent__tls_psk_secret
+  - zabbix_agent__tls_server_cert_issuer
+  - zabbix_agent__tls_server_cert_subject
   - zabbix_agent__user
 geerlingguy.certbot:
   - certbot_admin_email
