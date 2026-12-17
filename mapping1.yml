@@ -12173,6 +12173,24 @@ osism.services.httpd:
   - httpd_tag
   - operator_group
   - operator_user
+osism.services.ipmi_exporter:
+  - ipmi_exporter_collector_cmd
+  - ipmi_exporter_collectors
+  - ipmi_exporter_configuration
+  - ipmi_exporter_configuration_directory
+  - ipmi_exporter_configuration_file
+  - ipmi_exporter_custom_args
+  - ipmi_exporter_driver
+  - ipmi_exporter_exclude_sensor_ids
+  - ipmi_exporter_flags
+  - ipmi_exporter_flags_defaults
+  - ipmi_exporter_flags_extra
+  - ipmi_exporter_host
+  - ipmi_exporter_package_name
+  - ipmi_exporter_port
+  - ipmi_exporter_service_name
+  - ipmi_exporter_sudo_commands
+  - ipmi_exporter_user
 osism.services.journald:
   - journald_RuntimeKeepFree
   - journald_RuntimeMaxFileSize
@@ -12637,6 +12655,24 @@ osism.services.smartd:
   - smartd_devicescan_options_default
   - smartd_package_name
   - smartd_service_name
+osism.services.snmp_exporter:
+  - configuration_directory
+  - docker_registry_snmp_exporter
+  - operator_group
+  - operator_user
+  - snmp_exporter_configuration_directory
+  - snmp_exporter_container_name
+  - snmp_exporter_docker_compose_directory
+  - snmp_exporter_flags
+  - snmp_exporter_flags_defaults
+  - snmp_exporter_flags_extra
+  - snmp_exporter_host
+  - snmp_exporter_image
+  - snmp_exporter_port
+  - snmp_exporter_repository
+  - snmp_exporter_service_name
+  - snmp_exporter_snmp_config
+  - snmp_exporter_tag
 osism.services.squid:
   - docker_network_mtu
   - docker_registry_squid

@@ -2855,6 +2855,7 @@ configuration_directory:
   - osism.services.chrony
   - osism.services.manager
   - osism.services.netbox
+  - osism.services.snmp_exporter
   - osism.services.stepca
   - osism.services.traefik
   - osism.validations.tempest
@@ -4702,6 +4703,8 @@ docker_registry_scaphandre:
 docker_registry_service:
   - osism.defaults.all
   - osism.services.manager
+docker_registry_snmp_exporter:
+  - osism.services.snmp_exporter
 docker_registry_squid:
   - osism.defaults.all
   - osism.services.squid
@@ -9214,6 +9217,40 @@ inventory_reconciler_tag:
   - osism.services.manager
 ip_version:
   - ceph.ceph-defaults
+ipmi_exporter_collector_cmd:
+  - osism.services.ipmi_exporter
+ipmi_exporter_collectors:
+  - osism.services.ipmi_exporter
+ipmi_exporter_configuration:
+  - osism.services.ipmi_exporter
+ipmi_exporter_configuration_directory:
+  - osism.services.ipmi_exporter
+ipmi_exporter_configuration_file:
+  - osism.services.ipmi_exporter
+ipmi_exporter_custom_args:
+  - osism.services.ipmi_exporter
+ipmi_exporter_driver:
+  - osism.services.ipmi_exporter
+ipmi_exporter_exclude_sensor_ids:
+  - osism.services.ipmi_exporter
+ipmi_exporter_flags:
+  - osism.services.ipmi_exporter
+ipmi_exporter_flags_defaults:
+  - osism.services.ipmi_exporter
+ipmi_exporter_flags_extra:
+  - osism.services.ipmi_exporter
+ipmi_exporter_host:
+  - osism.services.ipmi_exporter
+ipmi_exporter_package_name:
+  - osism.services.ipmi_exporter
+ipmi_exporter_port:
+  - osism.services.ipmi_exporter
+ipmi_exporter_service_name:
+  - osism.services.ipmi_exporter
+ipmi_exporter_sudo_commands:
+  - osism.services.ipmi_exporter
+ipmi_exporter_user:
+  - osism.services.ipmi_exporter
 ipmitool_kernel_modules:
   - osism.commons.ipmitool
 ipmitool_package_name:
@@ -16485,6 +16522,7 @@ operator_group:
   - osism.services.opentelemetry_collector
   - osism.services.phpmyadmin
   - osism.services.scaphandre
+  - osism.services.snmp_exporter
   - osism.services.squid
   - osism.services.stepca
   - osism.services.substation
@@ -16528,6 +16566,7 @@ operator_user:
   - osism.services.opentelemetry_collector
   - osism.services.phpmyadmin
   - osism.services.scaphandre
+  - osism.services.snmp_exporter
   - osism.services.squid
   - osism.services.stepca
   - osism.services.substation
@@ -21760,6 +21799,32 @@ smstools_test_message:
   - debops.debops.smstools
 smstools_test_recipients:
   - debops.debops.smstools
+snmp_exporter_configuration_directory:
+  - osism.services.snmp_exporter
+snmp_exporter_container_name:
+  - osism.services.snmp_exporter
+snmp_exporter_docker_compose_directory:
+  - osism.services.snmp_exporter
+snmp_exporter_flags:
+  - osism.services.snmp_exporter
+snmp_exporter_flags_defaults:
+  - osism.services.snmp_exporter
+snmp_exporter_flags_extra:
+  - osism.services.snmp_exporter
+snmp_exporter_host:
+  - osism.services.snmp_exporter
+snmp_exporter_image:
+  - osism.services.snmp_exporter
+snmp_exporter_port:
+  - osism.services.snmp_exporter
+snmp_exporter_repository:
+  - osism.services.snmp_exporter
+snmp_exporter_service_name:
+  - osism.services.snmp_exporter
+snmp_exporter_snmp_config:
+  - osism.services.snmp_exporter
+snmp_exporter_tag:
+  - osism.services.snmp_exporter
 snmpd_account:
   - debops.debops.snmpd
 snmpd_account_admin_password:
