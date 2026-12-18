@@ -7177,6 +7177,12 @@ glance_cache_max_size:
   - kolla.glance
 glance_ceph_backends:
   - kolla.glance
+glance_cinder_ceph_keyrings:
+  - kolla.glance
+glance_cinder_ceph_keyrings_active:
+  - kolla.glance
+glance_cinder_store_ceph_keyrings:
+  - kolla.glance
 glance_config_validation:
   - kolla.glance
 glance_copy_certs:
