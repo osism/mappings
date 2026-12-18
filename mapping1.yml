@@ -7949,6 +7949,9 @@ kolla.glance:
   - glance_backends
   - glance_cache_max_size
   - glance_ceph_backends
+  - glance_cinder_ceph_keyrings
+  - glance_cinder_ceph_keyrings_active
+  - glance_cinder_store_ceph_keyrings
   - glance_config_validation
   - glance_copy_certs
   - glance_database_address
