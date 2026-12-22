@@ -9787,6 +9787,7 @@ kolla.neutron:
   - neutron_bgp_dragent_image_full
   - neutron_bgp_dragent_tag
   - neutron_bootstrap_services
+  - neutron_config_files
   - neutron_config_validation
   - neutron_copy_certs
   - neutron_database_address
@@ -13082,6 +13083,7 @@ ubuntu22_cis:
   - audit_output_destination
   - audit_results
   - audit_run_heavy_tests
+  - audit_system_type
   - audit_vars_path
   - benchmark
   - benchmark_version
@@ -13569,7 +13571,6 @@ ubuntu22_cis:
   - ubtu22cis_set_grub_user_pass
   - ubtu22cis_shell_session_file
   - ubtu22cis_shell_session_timeout
-  - ubtu22cis_skip_for_test
   - ubtu22cis_snmp_mask
   - ubtu22cis_snmp_server
   - ubtu22cis_squid_mask
@@ -13593,6 +13594,7 @@ ubuntu22_cis:
   - ubtu22cis_sudo_logfile
   - ubtu22cis_sudo_package
   - ubtu22cis_sudo_timestamp_timeout
+  - ubtu22cis_sudoers_exclude_nopasswd_list
   - ubtu22cis_sugroup
   - ubtu22cis_suid_sgid_adjust
   - ubtu22cis_sysctl_kernel_conf
